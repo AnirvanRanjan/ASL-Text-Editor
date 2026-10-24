@@ -7,8 +7,13 @@ import mediapipe as mp
 import numpy as np
 from PIL import Image
 
+# Base directory for relative asset paths
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Load the model
-model_dict = pickle.load(open("./model.p", "rb"))
+model_path = os.path.join(BASE_DIR, "model.p")
+with open(model_path, "rb") as f:
+    model_dict = pickle.load(f)
 model = model_dict["model"]
 
 # Initialize camera
@@ -51,8 +56,8 @@ labels_dict = {
 }
 reverse_labels_dict = {v: k for k, v in labels_dict.items()}
 
-
-text_bg_path = "/Users/anirvanranjan/Downloads/fuck_dev/text_bg.png"
+# Load text background overlay
+text_bg_path = os.path.join(BASE_DIR, "text_bg.png")
 text_bg = Image.open(text_bg_path).convert("RGBA")
 text_bg = np.array(text_bg)
 text_bg = cv2.cvtColor(text_bg, cv2.COLOR_RGBA2BGRA)
@@ -77,9 +82,11 @@ def extract_features(hand_landmarks):
 
 # Load letter images
 letter_images = {}
-letter_size = (300, 300)  # Updated size for letter images
+letter_size = (300, 300)  # Size for letter images
 for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
-    img_path = f"/Users/anirvanranjan/Downloads/fuck_dev/alphabets/{letter}.png"
+    img_path = os.path.join(BASE_DIR, f"{letter}.png")
+    if not os.path.exists(img_path):
+        img_path = os.path.join(BASE_DIR, "alphabets", f"{letter}.png")
     if os.path.exists(img_path):
         img = cv2.imread(img_path, cv2.IMREAD_UNCHANGED)
         if img.shape[2] == 4:  # If the image has an alpha channel
@@ -111,7 +118,9 @@ additional_options = ["DELETE", "SPACE", "LOCK", "SPEAK"]
 # Load additional option images
 option_size = (200, 200)  # Size for additional options
 for option in additional_options:
-    img_path = f"/Users/anirvanranjan/Downloads/fuck_dev/options/{option.lower()}.png"
+    img_path = os.path.join(BASE_DIR, "options", f"{option}.png")
+    if not os.path.exists(img_path):
+        img_path = os.path.join(BASE_DIR, "options", f"{option.lower()}.png")
     if os.path.exists(img_path):
         img = cv2.imread(img_path, cv2.IMREAD_UNCHANGED)
         if img.shape[2] == 4:  # If the image has an alpha channel
@@ -123,7 +132,8 @@ for option in additional_options:
 
 
 def speak_text(text):
-    os.system(f"say '{text}'")
+    if text:
+        os.system(f'say "{text}"')
 
 
 current_text = ""
@@ -217,7 +227,8 @@ while True:
 
             except Exception as e:
                 print(f"Error during prediction: {e}")
-    text_bg_height = 60  # Adjust this value based on your text_bg image height
+
+    text_bg_height = 60  # Height for text_bg overlay
     text_region = frame[H - text_bg_height : H, 0:W]
 
     # Resize the text background to match the width of the frame

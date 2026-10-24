@@ -1,0 +1,29 @@
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# Training / Large datasets
+data.pickle
+
+# Temporary captured frames
+captured_frame.jpg
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
