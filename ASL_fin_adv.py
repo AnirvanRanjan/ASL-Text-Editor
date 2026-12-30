@@ -80,6 +80,14 @@ def extract_features(hand_landmarks):
     return data_aux
 
 
+def get_top_letters(classes, probabilities, count=3):
+    """Return the most likely letters A-Z, skipping 'del', 'nothing' and 'space'."""
+    ranked = [str(classes[i]) for i in np.argsort(probabilities)[::-1]]
+    return [label for label in ranked if len(label) == 1 and "A" <= label <= "Z"][
+        :count
+    ]
+
+
 # Load letter images
 letter_images = {}
 letter_size = (300, 300)  # Size for letter images
@@ -220,10 +228,7 @@ while True:
                 )
 
                 # Get top 3 predictions
-                top_3_indices = np.argsort(probabilities)[-5:][::-1]
-                top_predictions = [
-                    labels_dict[i] for i in top_3_indices if len(labels_dict[i]) == 1
-                ][:3]
+                top_predictions = get_top_letters(model.classes_, probabilities)
 
             except Exception as e:
                 print(f"Error during prediction: {e}")
