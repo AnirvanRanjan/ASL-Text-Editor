@@ -82,7 +82,7 @@ ASL-Text-Editor/
 │   ├── LOCK.png
 │   ├── SPACE.png
 │   └── SPEAK.png
-├── [A-Z].png          # ASL alphabet reference images (A to Z)
+├── [A-Z].png          # Letter icons for the selection menu (A to Z)
 └── README.md          # Project documentation
 ```
 
@@ -151,4 +151,6 @@ To retrain or fine-tune the model with custom dataset landmarks:
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](LICENSE).
+The code in this repository is available under the [MIT License](LICENSE).
+
+`model.p` was trained on hand landmarks extracted with MediaPipe from the [ASL Alphabet](https://www.kaggle.com/datasets/grassknoted/asl-alphabet) dataset by Akash Nagaraj (2018, [doi:10.34740/KAGGLE/DSV/29550](https://doi.org/10.34740/KAGGLE/DSV/29550)), which is published under GPL 2. The dataset itself is not included here.
