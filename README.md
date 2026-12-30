@@ -8,6 +8,14 @@
 
 **ASL-Text-Editor** is an assistive vision application that translates real-time American Sign Language (ASL) fingerspelling into typed text. Designed for accessibility and hands-free human-computer interaction, the application tracks hand landmarks via webcam, classifies ASL letters using a trained Random Forest model, and provides an on-screen interactive text editor with dwell-time selection and text-to-speech feedback.
 
+## 🙋 About This Project
+
+I'm [Anirvan Ranjan](https://www.linkedin.com/in/anirvanranjan), a B.Tech (Hons.) Computer Science & Engineering (AI/ML) student at UPES, Dehradun, India. I built this in 2024 while volunteering in Surat, and it was deployed with Muk-Badhir Vikas Trust, which works with deaf and mute students.
+
+It runs on an ordinary laptop with a webcam: no gloves, sensors or internet connection. The top-3 menu and hover-to-select controls are there because no classifier is right every time, so the person signing always confirms the letter.
+
+**Known limits:** it recognises single letters from still hand shapes, not full signs or sentences. J and Z are normally signed with movement, so expect them to be less reliable. `SPEAK` uses the macOS `say` command, so speech only works on a Mac.
+
 ---
 
 ## ✨ Features
@@ -84,7 +92,7 @@ ASL-Text-Editor/
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.9–3.12 (tested on 3.11). Newer versions won't work, because the app needs MediaPipe 0.10.21.
 - Webcam
 
 ### Installation
@@ -97,7 +105,7 @@ ASL-Text-Editor/
 
 2. **Create and activate a virtual environment:**
    ```bash
-   python3 -m venv venv
+   python3.11 -m venv venv
    source venv/bin/activate    # On Windows: venv\Scripts\activate
    ```
 
